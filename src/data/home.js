@@ -1,0 +1,456 @@
+import {
+  AppStore,
+  FacebookIcon,
+  InstragarmIcon,
+  LinkedinIcon,
+  PlatStore,
+  TwitterIcon,
+  YoutubeIcon,
+} from "@/components/svg/Icons";
+import { assets } from "@/constants/assets";
+import ROUTES from "@/constants/routes";
+
+// HomePage All Contenr.....
+export const navLinks = [
+  {
+    label: "Home",
+    href: ROUTES.HOME,
+  },
+  {
+    label: "Courses",
+    href: ROUTES.COURSES,
+  },
+  {
+    label: "About",
+    href: ROUTES.ABOUT,
+  },
+  {
+    label: "Contact",
+    href: ROUTES.CONTACT,
+  },
+  {
+    label: "Become an Instructor",
+    href: ROUTES.BECOME_AN_INSTRUCTOR,
+  },
+  {
+    label: "Gift Course",
+    href: ROUTES.GIFT_COURSE,
+  },
+];
+// categories
+export const categories = [
+  {
+    id: 1,
+    title: "Development",
+    courses: "63,476 Courses",
+    bg: "bg-[#EBEBFF]",
+    icon: assets.Cpu,
+  },
+  {
+    id: 2,
+    title: "Business",
+    courses: "52,822 Courses",
+    bg: "bg-[#E1F7E3]",
+    icon: assets.Handshake,
+  },
+  {
+    id: 3,
+    title: "Finance & Accounting",
+    courses: "33,841 Courses",
+    bg: "bg-[#FFF2E5]",
+    icon: assets.CreditCard,
+  },
+  {
+    id: 4,
+    title: "IT & Software",
+    courses: "22,649 Courses",
+    bg: "bg-[#FFF0F0]",
+    icon: assets.ChartBarHorizontal,
+  },
+  {
+    id: 5,
+    title: "Office Productivity",
+    courses: "20,126 Courses",
+    bg: "bg-[#FFF2E5]",
+    icon: assets.BugDroid,
+  },
+  {
+    id: 6,
+    title: "Personal Developmen",
+    courses: "13,932 Courses",
+    bg: "bg-[#F5F7FA]",
+    icon: assets.Receipt,
+  },
+  {
+    id: 7,
+    title: "Marketing",
+    courses: "12,068 Courses",
+    bg: "bg-[#EBEBFF]",
+    icon: assets.MegaphoneSimple,
+  },
+  {
+    id: 8,
+    title: "Photography & Video",
+    courses: "6,196 Courses",
+    bg: "bg-[#F5F7FA]",
+    icon: assets.Camera,
+  },
+  {
+    id: 9,
+    title: "Lifestyle",
+    courses: "2,736 Courses",
+    bg: "bg-[#FFF2E5]",
+    icon: assets.Package,
+  },
+  {
+    id: 10,
+    title: "Design",
+    courses: "2,600 Courses",
+    bg: "bg-[#FFEEE8]",
+    icon: assets.PenNib,
+  },
+  {
+    id: 11,
+    title: "Health & Fitness",
+    courses: "1,678 Courses",
+    bg: "bg-[#E1F7E3]",
+    icon: assets.FirstAidKit,
+  },
+  {
+    id: 12,
+    title: "Music",
+    courses: "959 Courses",
+    bg: "bg-[#FFF2E5]",
+    icon: assets.Headphones,
+  },
+];
+// feature Courses
+export const featureCourses = [
+  {
+    id: 1,
+    title: "Investing In Stocks The Complete Course! (13 H...",
+    category: "Health & Fitness",
+    price: "$14.00",
+    discount: "$26.00",
+    user: "Kevin Gilbert",
+    ratings: "5.0",
+    ratingCount: "(357,914)",
+    student: "265.7K",
+    level: "Beginner",
+    duration: "6 hour",
+    image: assets.Course_4,
+  },
+  {
+    id: 2,
+    title: "Google Analytics Certification - Learn How To...",
+    category: "Personal Development",
+    price: "$14.00",
+    discount: "$26.00",
+    user: "Kevin Gilbert",
+    ratings: "5.0",
+    ratingCount: "(357,914)",
+    student: "265.7K",
+    level: "Beginner",
+    duration: "6 hour",
+    image: assets.Course_5,
+  },
+  {
+    id: 3,
+    title: "Adobe XD for Web Design: Essential Principles",
+    category: "Productivity",
+    price: "$14.00",
+    discount: "$26.00",
+    user: "Kevin Gilbert",
+    ratings: "5.0",
+    ratingCount: "(357,914)",
+    student: "265.7K",
+    level: "Beginner",
+    duration: "6 hour",
+    image: assets.Course_10,
+  },
+  {
+    id: 4,
+    title: "The Python Mega Course: Build 10 Real World ...",
+    category: "Music",
+    price: "$14.00",
+    discount: "$26.00",
+    user: "Kevin Gilbert",
+    ratings: "5.0",
+    ratingCount: "(357,914)",
+    student: "265.7K",
+    level: "Beginner",
+    duration: "6 hour",
+    image: assets.Course_7,
+  },
+];
+// Best Selling Courses
+export const bestSellingCourses = [
+  {
+    id: 1,
+    title: "Machine Learning A-Z™: Hands-On Python & R In Data...",
+    category: "Design",
+    price: "$57",
+    ratings: "5.0",
+    student: "265.7K",
+    image: assets.Course_1,
+  },
+  {
+    id: 2,
+    title: "The Complete 2021 Web Development Bootcamp",
+    category: "Developments",
+    price: "$57",
+    ratings: "5.0",
+    student: "265.7K",
+    image: assets.Course_2,
+  },
+  {
+    id: 3,
+    title: "Learn Python Programming Masterclass",
+    category: "Business",
+    price: "$57",
+    ratings: "5.0",
+    student: "265.7K",
+    image: assets.Course_3,
+  },
+  {
+    id: 4,
+    title: "The Complete Digital Marketing Course - 12 Courses in 1",
+    category: "Marketing",
+    price: "$57",
+    ratings: "5.0",
+    student: "265.7K",
+    image: assets.Course_4,
+  },
+  {
+    id: 5,
+    title: "Reiki Level I, II and Master/Teacher Program",
+    category: "IT & Software",
+    price: "$57",
+    ratings: "5.0",
+    student: "265.7K",
+    image: assets.Course_5,
+  },
+  {
+    id: 6,
+    title: "The Complete Foundation Stock Trading Course",
+    category: "Music",
+    price: "$57",
+    ratings: "5.0",
+    student: "265.7K",
+    image: assets.Course_6,
+  },
+  {
+    id: 7,
+    title: "Beginner to Pro in Excel: Financial Modeling and Valuation",
+    category: "Marketing",
+    price: "$57",
+    ratings: "5.0",
+    student: "265.7K",
+    image: assets.Course_7,
+  },
+  {
+    id: 8,
+    title: "The Python Mega Course: Build 10 Real World Applications",
+    category: "Health & Fitness",
+    price: "$57",
+    ratings: "5.0",
+    student: "265.7K",
+    image: assets.Course_8,
+  },
+  {
+    id: 9,
+    title: "Copywriting - Become a Freelance Copywriter, your ow...",
+    category: "Design",
+    price: "$57",
+    ratings: "5.0",
+    student: "265.7K",
+    image: assets.Course_10,
+  },
+  {
+    id: 10,
+    title: "Google Analytics Certification - Learn How To Pass The Exam",
+    category: "Developments",
+    price: "$57",
+    ratings: "5.0",
+    student: "265.7K",
+    image: assets.Course_9,
+  },
+];
+// Recently Added Courses
+export const recentlyAddedCourses = [
+  {
+    id: 1,
+    title: "The Python Mega Course: Build 10 Real World Applications",
+    category: "Design",
+    price: "$57",
+    ratings: "5.0",
+    student: "265.7K",
+    image: assets.Course_11,
+  },
+  {
+    id: 2,
+    title: "Facebook Ads & Facebook Marketing MASTERY 2021 Cours...",
+    category: "IT & Software",
+    price: "$57",
+    ratings: "5.0",
+    student: "265.7K",
+    image: assets.Course_5,
+  },
+  {
+    id: 3,
+    title: "2021 Complete Python Bootcamp From Zero to Hero in Python",
+    category: "Developments",
+    price: "$57",
+    ratings: "5.0",
+    student: "265.7K",
+    image: assets.Course_12,
+  },
+  {
+    id: 4,
+    title: "How to get Diamond in soloQ | League of Legends | Season 11",
+    category: "Marketing",
+    price: "$57",
+    ratings: "5.0",
+    student: "265.7K",
+    image: assets.Course_13,
+  },
+];
+// teaching steps
+export const teachingSteps = [
+  {
+    id: 1,
+    label: "Apply to become instructor",
+    color: "text-[#564FFD]",
+    bg: "bg-[#EBEBFF]",
+  },
+  {
+    id: 2,
+    label: "Build & edit your profile",
+    color: "text-[#FF6636]",
+    bg: "bg-[#FFF0F0]",
+  },
+  {
+    id: 3,
+    label: "Create your new course",
+    color: "text-[#E34444]",
+    bg: "bg-[#FFF0F0]",
+  },
+  {
+    id: 4,
+    label: "Start teaching & earning",
+    color: "text-[#23BD33]",
+    bg: "bg-[#E1F7E3]",
+  },
+];
+// top insatructor
+export const topInstructor = [
+  {
+    id: 1,
+    image: assets.Instructor_1,
+    name: "Devon Lane",
+    slug: "devon-lane",
+    instructor: "Senior Developer",
+    ratings: "4.6",
+    student: "854",
+  },
+  {
+    id: 2,
+    image: assets.Instructor_2,
+    name: "Darrell Steward",
+    slug: "darrell-steward",
+    instructor: "Digital Product Designer",
+    ratings: "4.9",
+    student: "451,444",
+  },
+  {
+    id: 3,
+    image: assets.Instructor_3,
+    name: "Jane Cooper",
+    slug: "jane-cooper",
+    instructor: "UI/UX Designer",
+    ratings: "4.8",
+    student: "435,671",
+  },
+  {
+    id: 4,
+    image: assets.Instructor_4,
+    name: "Albert Flores",
+    slug: "albert-flores",
+    instructor: "Adobe Instructor",
+    ratings: "4.7",
+    student: "511,123",
+  },
+  {
+    id: 5,
+    image: assets.Instructor_5,
+    name: "Kathryn Murphy",
+    slug: "kathryn-murphy",
+    instructor: "Lead Developer",
+    ratings: "4.2",
+    student: "2,711",
+  },
+];
+// trusted companies
+export const trustedCompanies = [
+  { id: 1, logo: assets.netflix },
+  { id: 2, logo: assets.youtube },
+  { id: 3, logo: assets.google },
+  { id: 4, logo: assets.lenovo },
+  { id: 5, logo: assets.slack },
+  { id: 6, logo: assets.verizon },
+  { id: 7, logo: assets.lexmark },
+  { id: 8, logo: assets.microsoft },
+];
+// Startlearning Stats
+export const StartlearningStats = [
+  { id: 1, title: "Online courses", count: "6.3k" },
+  { id: 2, title: "Certified Instructor", count: "26k" },
+  { id: 3, title: "Sucess Rate", count: "99.9%" },
+];
+// footer
+export const footerData = {
+  footerBrandCol: [
+    {
+      image: assets.LOGO_PRIMARY,
+      footerText:
+        "Aliquam rhoncus ligula est, non pulvinar elit convallis nec. Donec mattis odio at.",
+      socialLink: [
+        { id: 1, icon: <FacebookIcon /> },
+        { id: 2, icon: <InstragarmIcon /> },
+        { id: 3, icon: <LinkedinIcon /> },
+        { id: 4, icon: <TwitterIcon /> },
+        { id: 5, icon: <YoutubeIcon /> },
+      ],
+    },
+  ],
+  topCategoriesCol: [
+    { footerLink: "Development" },
+    { footerLink: "Finance & Accounting" },
+    { footerLink: "Design" },
+    { footerLink: "Business" },
+  ],
+  quickLinksCol: [
+    { footerLink: "About", href: ROUTES.ABOUT },
+    { footerLink: "Become Instructor", href: ROUTES.BECOME_AN_INSTRUCTOR },
+    { footerLink: "Contact", href: ROUTES.CONTACT },
+    { footerLink: "Career", href: ROUTES.CAREER },
+  ],
+  supportLinksCol: [
+    { footerLink: "Help Center", href: ROUTES.HELP_CENTER },
+    { footerLink: "FAQs", href: ROUTES.FAQs },
+    { footerLink: "Terms & Condition", href: ROUTES.TERMS_AND_CONDITION },
+    { footerLink: "Privacy Policy", href: ROUTES.PRIVACY_POLICY },
+  ],
+  appDownloadLinksCol: [
+    {
+      icon: <PlatStore />,
+      gettext: "Download now",
+      download: "App Store",
+    },
+    {
+      icon: <AppStore />,
+      gettext: "Download now",
+      download: "Play Store",
+    },
+  ],
+};
