@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef } from "react";
+import { Suspense, useEffect, useRef } from "react";
 import { ArrowRightIcon, CheckIcon } from "@/components/svg/Icons";
 import ROUTES from "@/constants/routes";
 import Link from "next/link";
@@ -10,7 +10,7 @@ import FormInput from "@/components/common/FormInput";
 import { toast } from "react-toastify";
 import { SIGNIN_FIELDS, SIGN_WITH } from "@/data/formData";
 
-const page = () => {
+const SignInContent = () => {
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const toastShown = useRef(false);
@@ -179,4 +179,12 @@ const page = () => {
   );
 };
 
-export default page;
+const Page = () => {
+  return (
+    <Suspense fallback={<div>Loading...</div>}>
+      <SignInContent />
+    </Suspense>
+  );
+};
+
+export default Page;

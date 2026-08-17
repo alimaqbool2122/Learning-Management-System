@@ -1,5 +1,5 @@
 "use client";
-import { useState, useEffect } from "react";
+import { useState, useEffect, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import ROUTES from "@/constants/routes";
 import SectionTitle from "@/components/common/SectionTitle";
@@ -23,7 +23,7 @@ import {
 } from "@/components/svg/Icons";
 import TeacherSignUpModal from "@/components/instructor/TeacherSignUpModal";
 
-const page = () => {
+const BecomeInstructorContent = () => {
   const searchParams = useSearchParams();
   const [openTeacherModal, setOpenTeacherModal] = useState(false);
 
@@ -293,4 +293,12 @@ const page = () => {
   );
 };
 
-export default page;
+const Page = () => {
+  return (
+    <Suspense fallback={<div>Loading...</div>}>
+      <BecomeInstructorContent />
+    </Suspense>
+  );
+};
+
+export default Page;
