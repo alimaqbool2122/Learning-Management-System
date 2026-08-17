@@ -1,26 +1,29 @@
 "use client";
+import { useEffect, useRef } from "react";
 import { ArrowRightIcon, CheckIcon } from "@/components/svg/Icons";
 import ROUTES from "@/constants/routes";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import { useForm } from "react-hook-form";
-import { assets } from "@/constants/assets";
 import Image from "next/image";
 import FormInput from "@/components/common/FormInput";
-import { validationRules } from "@/lib/validationRules ";
-const signWith = [
-  {
-    name: "Google",
-    image: assets.Google,
-  },
-  {
-    name: "Apple",
-    image: assets.apple,
-  },
-];
+import { toast } from "react-toastify";
+import { SIGNIN_FIELDS, SIGN_WITH } from "@/data/formData";
 
 const page = () => {
   const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const toastShown = useRef(false);
+
+  useEffect(() => {
+    if (searchParams.get("auth_required") === "true" && !toastShown.current) {
+      toastShown.current = true;
+      toast.warn("Please sign in to access that page.", {
+        toastId: "auth-required-toast",
+      });
+    }
+  }, [searchParams]);
+
   const {
     register,
     handleSubmit,
@@ -28,14 +31,19 @@ const page = () => {
     watch,
     formState: { errors },
   } = useForm();
+
+  const isRemember = watch("remember");
+
   // form submit
   const onSubmit = async (data) => {
     console.log(data);
     reset();
   };
+
   return (
     <div className="container py-12 lg:py-20">
       <div className="w-full max-w-106 mx-auto bg-white shadow-[0px_8px_40px_0px_rgba(0,0,0,0.12)] border border-[#E9EAF0] rounded-sm">
+        {/* Navigation Tabs */}
         <div className="flex items-center justify-center border-b border-[#E4E7E9]">
           <Link
             href={ROUTES.SIGN_IN}
@@ -58,65 +66,63 @@ const page = () => {
             Sign Up
           </Link>
         </div>
+
+        {/* Form Content */}
         <div className="p-4.5 sm:p-6 sm:pt-5 pt-5">
           <form
             className="grid grid-cols-12 gap-4.5"
             onSubmit={handleSubmit(onSubmit)}
           >
-            {/* Email */}
-            <FormInput
-              label="Email"
-              name="email"
-              placeholder="Email address"
-              register={register}
-              errors={errors}
-              validation={validationRules.email}
-              className="col-span-12"
-            />
-            {/* Password */}
-            <div className="col-span-12">
-              <div className="flex items-center justify-between">
-                <label
-                  htmlFor="password"
-                  className="text-sm font-normal text-gray-900"
-                >
-                  Password
-                </label>
-                <Link
-                  href={ROUTES.FORGET_PASSWORD}
-                  className="text-sm text-[#564FFD] font-medium duration-300 ease-linear hover:text-[#FF6636]"
-                >
-                  Forget Password
-                </Link>
+            {SIGNIN_FIELDS.map((field) => (
+              <div key={field.name} className="col-span-12">
+                {field.name === "password" ? (
+                  <>
+                    <div className="flex items-center justify-between">
+                      <label
+                        htmlFor={field.name}
+                        className="text-sm font-normal text-gray-900"
+                      >
+                        {field.label}
+                      </label>
+                      <Link
+                        href={ROUTES.FORGET_PASSWORD}
+                        className="text-sm text-[#564FFD] font-medium duration-300 ease-linear hover:text-[#FF6636]"
+                      >
+                        Forget Password
+                      </Link>
+                    </div>
+                    <FormInput
+                      {...field}
+                      label=""
+                      register={register}
+                      errors={errors}
+                    />
+                  </>
+                ) : (
+                  <FormInput {...field} register={register} errors={errors} />
+                )}
               </div>
-              <FormInput
-                name="password"
-                type="password"
-                placeholder="Password"
-                register={register}
-                errors={errors}
-                showPasswordToggle
-                validation={validationRules.password}
-              />
-            </div>
+            ))}
+
+            {/* Remember Me Checkbox */}
             <div className="col-span-12 mt-1">
               <div className="space-y-3">
                 <label className="flex items-center gap-2.5 cursor-pointer">
                   <input
                     type="checkbox"
-                    {...register("terms", {})}
+                    {...register("remember", {})}
                     className="hidden!"
                   />
 
                   {/* Custom checkbox */}
                   <div
                     className={`w-5.5 h-5.5 border shrink-0 flex items-center justify-center transition-all duration-300 cursor-pointer ${
-                      watch("terms")
+                      isRemember
                         ? "bg-[#FF6636] border-[#FF6636]"
                         : "bg-transparent border-[#CED1D9]"
                     }`}
                   >
-                    {watch("terms") && (
+                    {isRemember && (
                       <span className="text-white">
                         <CheckIcon />
                       </span>
@@ -125,9 +131,9 @@ const page = () => {
 
                   <p className="text-sm text-gray-600">Remember me</p>
                 </label>
-                {errors.terms && (
+                {errors.remember && (
                   <p className="text-red-500 text-sm mt-1">
-                    {errors.terms.message}
+                    {errors.remember.message}
                   </p>
                 )}
               </div>
@@ -148,7 +154,7 @@ const page = () => {
               </span>
             </div>
             <ul className="grid grid-cols-12 gap-4">
-              {signWith.map((item) => (
+              {SIGN_WITH.map((item) => (
                 <li className="col-span-6" key={item.name}>
                   <button className="group w-full flex items-center border border-[#E9EAF0] duration-300 ease-linear hover:border-[#4267B2]">
                     <div className="size-11 grid place-items-center border-r border-[#E9EAF0] duration-300 ease-linear group-hover:border-[#4267B2]">

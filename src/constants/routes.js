@@ -17,7 +17,7 @@ const ROUTES = {
   ALL_CATEGORIES: "/categories",
   INSTRUCTOR_LIST: "/student-instructors",
   CAREER: "/career",
-  CAREER_DETAIL: (id) => `/career-detail/${id}`,
+  CAREER_DETAIL: (id) => `/career-details/${id}`,
   FAQs: "/faqs",
   TERMS_AND_CONDITION: "/terms-and-condition",
   PRIVACY_POLICY: "/privacy-policy",

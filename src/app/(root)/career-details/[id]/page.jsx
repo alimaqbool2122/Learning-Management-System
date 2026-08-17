@@ -107,7 +107,7 @@ const page = () => {
               </ul>
             </div>
             <Link
-              href={ROUTES.SIGN_IN}
+              href={`${ROUTES.BECOME_AN_INSTRUCTOR}?apply=true`}
               className="inline-flex items-center gap-3 mt-2 px-6 py-3.25 border-2 border-[#FF6636] bg-[#FF6636] text-white text-base font-semibold capitalize duration-400 ease-linear hover:bg-transparent hover:text-[#FF6636]"
             >
               Apply now <ArrowRightIcon />
@@ -171,7 +171,7 @@ const page = () => {
         </div>
         <div className="flex items-center justify-center">
           <Link
-            href={ROUTES.SIGN_IN}
+            href={`${ROUTES.BECOME_AN_INSTRUCTOR}?apply=true`}
             className="inline-flex items-center gap-3 mt-2 px-6 py-3.25 border-2 border-[#FF6636] bg-[#FF6636] text-white text-base font-semibold capitalize duration-400 ease-linear hover:bg-transparent hover:text-[#FF6636]"
           >
             Apply now <ArrowRightIcon />

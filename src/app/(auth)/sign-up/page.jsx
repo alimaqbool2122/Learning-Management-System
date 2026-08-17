@@ -4,22 +4,12 @@ import ROUTES from "@/constants/routes";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useForm } from "react-hook-form";
-import { assets } from "@/constants/assets";
 import Image from "next/image";
 import FormInput from "@/components/common/FormInput";
 import { validationRules } from "@/lib/validationRules ";
-const signWith = [
-  {
-    name: "Google",
-    image: assets.Google,
-  },
-  {
-    name: "Apple",
-    image: assets.apple,
-  },
-];
+import { SIGNUP_FIELDS, SIGN_WITH } from "@/data/formData";
 
-const page = () => {
+const SignUp = () => {
   const pathname = usePathname();
   const {
     register,
@@ -28,14 +18,18 @@ const page = () => {
     watch,
     formState: { errors },
   } = useForm();
-  // form submit
+
+  const isTermsChecked = watch("terms");
+
   const onSubmit = async (data) => {
     console.log(data);
     reset();
   };
+
   return (
     <div className="container py-12 lg:py-20">
       <div className="w-full max-w-106 mx-auto bg-white shadow-[0px_8px_40px_0px_rgba(0,0,0,0.12)] border border-[#E9EAF0] rounded-sm">
+        {/* Navigation Tabs */}
         <div className="flex items-center justify-center border-b border-[#E4E7E9]">
           <Link
             href={ROUTES.SIGN_IN}
@@ -58,64 +52,24 @@ const page = () => {
             Sign Up
           </Link>
         </div>
+
+        {/* Form Content */}
         <div className="p-4.5 sm:p-6 sm:pt-5 pt-5">
           <form
             className="grid grid-cols-12 gap-4.5"
             onSubmit={handleSubmit(onSubmit)}
           >
-            {/* First Name */}
-            <FormInput
-              label="First Name"
-              name="firstName"
-              placeholder="First name..."
-              register={register}
-              errors={errors}
-              validation={validationRules.firstName}
-              className="col-span-12"
-            />
-            {/* Last Name */}
-            <FormInput
-              label="Last Name"
-              name="lastName"
-              placeholder="Last name..."
-              register={register}
-              errors={errors}
-              validation={validationRules.lastName}
-              className="col-span-12"
-            />
-            {/* username */}
-            <FormInput
-              label="Username"
-              name="username"
-              placeholder="Username..."
-              register={register}
-              errors={errors}
-              validation={validationRules.userName}
-              className="col-span-12"
-            />
-            {/* Email */}
-            <FormInput
-              label="Email"
-              name="email"
-              placeholder="Email address"
-              register={register}
-              errors={errors}
-              validation={validationRules.email}
-              className="col-span-12"
-            />
-            {/* Password */}
-            <FormInput
-              label="Password"
-              name="password"
-              type="password"
-              placeholder="Create password"
-              register={register}
-              errors={errors}
-              showPasswordToggle
-              validation={validationRules.password}
-              className="col-span-12"
-            />
-            {/* Confirm Password */}
+            {SIGNUP_FIELDS.map((field) => (
+              <FormInput
+                key={field.name}
+                {...field}
+                register={register}
+                errors={errors}
+                className="col-span-12"
+              />
+            ))}
+
+            {/* Confirm Password with dynamic match validation */}
             <FormInput
               label="Confirm Password"
               name="password_confirmation"
@@ -126,11 +80,13 @@ const page = () => {
               showPasswordToggle
               validation={{
                 ...validationRules.confirmPassword,
-                validate: (value) =>
-                  value === watch("password") || "Passwords do not match",
+                validate: (val) =>
+                  val === watch("password") || "Passwords do not match",
               }}
               className="col-span-12"
             />
+
+            {/* Terms & Conditions Checkbox */}
             <div className="col-span-12 mt-1">
               <div className="space-y-3">
                 <label className="flex items-center gap-2.5 cursor-pointer">
@@ -142,15 +98,14 @@ const page = () => {
                     className="hidden!"
                   />
 
-                  {/* Custom checkbox */}
                   <div
-                    className={`w-5.5 h-5.5 border shrink-0 flex items-center justify-center transition-all duration-300 cursor-pointer ${
-                      watch("terms")
+                    className={`w-5.5 h-5.5 border shrink-0 flex items-center justify-center transition-all duration-300 ${
+                      isTermsChecked
                         ? "bg-[#FF6636] border-[#FF6636]"
                         : "bg-transparent border-[#CED1D9]"
                     }`}
                   >
-                    {watch("terms") && (
+                    {isTermsChecked && (
                       <span className="text-white">
                         <CheckIcon />
                       </span>
@@ -173,6 +128,7 @@ const page = () => {
                   </p>
                 )}
               </div>
+
               <button
                 type="submit"
                 className="flex items-center justify-center gap-3 w-full mt-6 px-6 py-3 border-2 border-[#FF6636] bg-[#FF6636] rounded-[3px] text-white text-base font-semibold uppercase duration-400 ease-linear hover:bg-transparent hover:text-[#FF6636]"
@@ -182,7 +138,8 @@ const page = () => {
               </button>
             </div>
           </form>
-          {/* seprator */}
+
+          {/* Social Sign Up Section */}
           <div className="space-y-5 mt-6">
             <div className="after:border-[#E9EAF0] relative text-center after:absolute after:inset-0 after:top-1/2 after:z-0 after:flex after:items-center after:border-t">
               <span className="bg-white text-sm text-gray-500 font-medium uppercase px-2 relative z-10">
@@ -190,9 +147,12 @@ const page = () => {
               </span>
             </div>
             <ul className="grid grid-cols-12 gap-4">
-              {signWith.map((item) => (
+              {SIGN_WITH.map((item) => (
                 <li className="col-span-6" key={item.name}>
-                  <button className="group w-full flex items-center border border-[#E9EAF0] duration-300 ease-linear hover:border-[#4267B2]">
+                  <button
+                    type="button"
+                    className="group w-full flex items-center border border-[#E9EAF0] duration-300 ease-linear hover:border-[#4267B2]"
+                  >
                     <div className="size-11 grid place-items-center border-r border-[#E9EAF0] duration-300 ease-linear group-hover:border-[#4267B2]">
                       <Image
                         src={item.image}
@@ -215,4 +175,4 @@ const page = () => {
   );
 };
 
-export default page;
+export default SignUp;

@@ -5,6 +5,7 @@ import Preloader from "@/components/common/Preloader";
 import { useRouteLoader } from "@/hooks/useRouteLoader";
 import ReduxProvider from "@/redux/services/ReduxProvider";
 import ToastProvider from "@/components/common/ToastProvider";
+import { AuthProvider } from "@/contexts/authProvider";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -26,9 +27,11 @@ export default function RootLayout({ children }) {
     >
       <body>
         <ReduxProvider>
-          <ToastProvider />
-          <Preloader loading={loading} />
-          {children}
+          <AuthProvider>
+            <ToastProvider />
+            <Preloader loading={loading} />
+            {children}
+          </AuthProvider>
         </ReduxProvider>
       </body>
     </html>

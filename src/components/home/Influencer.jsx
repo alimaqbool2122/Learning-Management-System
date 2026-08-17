@@ -19,7 +19,7 @@ export default function Influencer() {
               Udemy. We provide the tools and skills to teach what you love.
             </p>
             <Link
-              href={ROUTES.BECOME_AN_INSTRUCTOR}
+              href={`${ROUTES.BECOME_AN_INSTRUCTOR}?apply=true`}
               className="relative z-10 inline-flex items-center px-6 py-3.5 bg-white border-2 border-transparent text-[#FF6636] text-base font-semibold gap-3 capitalize mt-6 w-fit duration-500 ease-linear hover:bg-transparent hover:text-white hover:border-white"
             >
               Start Teaching

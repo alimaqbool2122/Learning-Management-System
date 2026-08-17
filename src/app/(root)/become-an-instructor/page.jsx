@@ -1,5 +1,6 @@
 "use client";
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { useSearchParams } from "next/navigation";
 import ROUTES from "@/constants/routes";
 import SectionTitle from "@/components/common/SectionTitle";
 import Image from "next/image";
@@ -23,7 +24,17 @@ import {
 import TeacherSignUpModal from "@/components/instructor/TeacherSignUpModal";
 
 const page = () => {
+  const searchParams = useSearchParams();
   const [openTeacherModal, setOpenTeacherModal] = useState(false);
+
+  useEffect(() => {
+    if (searchParams.get("apply") === "true") {
+      setTimeout(() => {
+        setOpenTeacherModal(true);
+      }, 1000);
+    }
+  }, [searchParams]);
+
   return (
     <div className="pt-19">
       <SectionTitle

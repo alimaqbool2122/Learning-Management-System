@@ -12,10 +12,13 @@ import { useDispatch, useSelector } from "react-redux";
 import { addToCart, setGiftCourse } from "@/redux/services/cartSlice";
 import { toggleWishlistItem } from "@/redux/services/wishlistSlice";
 import { toast } from "react-toastify";
+import { useAuth } from "@/contexts/authProvider";
 
 const Cart = () => {
   const router = useRouter();
   const dispatch = useDispatch();
+  const { getToken } = useAuth();
+  const token = getToken();
   const { id } = useParams();
   const cartItems = useSelector((state) => state.cart.cartItems);
   const giftCourse = useSelector((state) => state.cart.giftCourse);
@@ -33,13 +36,21 @@ const Cart = () => {
     : null;
 
   const processCourseAction = (isGift = false, isBuyNow = false) => {
+    if (!token) {
+      toast.warn("Please login first to continue!");
+      setTimeout(() => {
+        router.push(ROUTES.SIGN_IN);
+      }, 2000);
+      return;
+    }
+
     if (!course) return;
     const isAlreadyAdded = isGift
       ? giftCourse?.id === course.id
       : cartItems.some((i) => i.id === course.id);
 
     if (isAlreadyAdded) {
-      toast.error(
+      toast.warn(
         isGift ? "Course already in gift" : "Course already in the cart",
       );
       return;
@@ -63,11 +74,19 @@ const Cart = () => {
   const handleBuyNow = () => processCourseAction(false, true);
 
   const handleToggleWishlist = () => {
+    if (!token) {
+      toast.warn("Please login first to continue!");
+      setTimeout(() => {
+        router.push(ROUTES.SIGN_IN);
+      }, 2000);
+      return;
+    }
+
     if (!coursePayload) return;
     const isAlreadyAdded = wishlistItems.some((i) => i.id === course.id);
 
     if (isAlreadyAdded) {
-      toast.error("Course already in wishlist");
+      toast.warn("Course already in wishlist");
       return;
     }
 

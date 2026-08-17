@@ -64,7 +64,7 @@ const DashboardHeader = () => {
           </div>
           <div>
             <Link
-              href={ROUTES.BECOME_AN_INSTRUCTOR}
+              href={`${ROUTES.BECOME_AN_INSTRUCTOR}?apply=true`}
               className="flex items-center gap-2 px-6 py-3.5 bg-[#FFEEE8] border-2 border-[#FFEEE8] text-[#FF6636] text-base font-semibold capitalize duration-500 ease-in-out hover:bg-[#FF6636] hover:border-[#FF6636] hover:text-white"
             >
               Become Instructor

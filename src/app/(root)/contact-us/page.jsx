@@ -5,10 +5,10 @@ import { EnvelopeIcon, PaperPlaneRightIcon } from "@/components/svg/Icons";
 import { assets } from "@/constants/assets";
 import ROUTES from "@/constants/routes";
 import { contactBanner, contactBranches, contactForm } from "@/data/contact-us";
-import { validationRules } from "@/lib/validationRules ";
+import { CONTACT_FIELDS } from "@/data/formData";
 import Image from "next/image";
 import Link from "next/link";
-import { useForm, Controller } from "react-hook-form";
+import { useForm } from "react-hook-form";
 
 const Page = () => {
   const {
@@ -147,58 +147,14 @@ const Page = () => {
                   </p>
                 </div>
                 <div className="grid grid-cols-12 gap-4">
-                  {/* First Name */}
-                  <FormInput
-                    label="First Name"
-                    name="firstName"
-                    placeholder="First name..."
-                    register={register}
-                    errors={errors}
-                    validation={validationRules.firstName}
-                    className="col-span-12 md:col-span-6"
-                  />
-                  {/* Last name */}
-                  <FormInput
-                    label="Last Name"
-                    name="lastName"
-                    placeholder="Last name..."
-                    register={register}
-                    errors={errors}
-                    validation={validationRules.lastName}
-                    className="col-span-12 md:col-span-6"
-                  />
-                  {/* Email */}
-                  <FormInput
-                    label="Email"
-                    name="email"
-                    placeholder="Email address"
-                    register={register}
-                    errors={errors}
-                    validation={validationRules.email}
-                    className="col-span-12"
-                  />
-                  {/* Subject */}
-                  <FormInput
-                    label="Subject"
-                    name="subject"
-                    placeholder="Message Subject"
-                    register={register}
-                    errors={errors}
-                    validation={validationRules.subject}
-                    className="col-span-12"
-                  />
-                  {/* Message */}
-                  <FormInput
-                    label="Message"
-                    name="message"
-                    placeholder="Message Subject"
-                    register={register}
-                    errors={errors}
-                    validation={validationRules.message}
-                    className="col-span-12"
-                    rows={3}
-                    as="textarea"
-                  />
+                  {CONTACT_FIELDS.map((field) => (
+                    <FormInput
+                      key={field.name}
+                      {...field}
+                      register={register}
+                      errors={errors}
+                    />
+                  ))}
                 </div>
                 {/* submit button */}
                 <button

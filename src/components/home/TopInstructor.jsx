@@ -29,7 +29,7 @@ export default function TopInstructor() {
             earning now!.
           </p>
           <Link
-            href={ROUTES.BECOME_AN_INSTRUCTOR}
+            href={`${ROUTES.BECOME_AN_INSTRUCTOR}?apply=true`}
             className="text-sm text-[#FF6636] font-medium flex items-center gap-2 duration-500 ease-linear hover:text-[#1D2026]"
           >
             Become Instructor

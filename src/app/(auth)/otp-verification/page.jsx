@@ -1,7 +1,7 @@
 "use client";
 import { useState, useRef, Suspense } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
-import { ArrowRightIcon, EyeIcon, EyeSlashIcon } from "@/components/svg/Icons";
+import { useRouter } from "next/navigation";
+import { ArrowRightIcon } from "@/components/svg/Icons";
 import { useForm } from "react-hook-form";
 
 const OtpVerificationContent = () => {
@@ -10,7 +10,6 @@ const OtpVerificationContent = () => {
   const [error, setError] = useState(false);
   const [timeLeft, setTimeLeft] = useState(0);
   const inputRefs = useRef([]);
-  const searchParams = useSearchParams();
   const [email, setEmail] = useState("");
   const {
     register,
@@ -156,4 +155,3 @@ const page = () => {
 };
 
 export default page;
-

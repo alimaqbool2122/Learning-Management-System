@@ -7,6 +7,7 @@ import { useForm } from "react-hook-form";
 import ChangedPassword from "@/components/dashboard/ChangedPassword";
 import FormInput from "@/components/common/FormInput";
 import { validationRules } from "@/lib/validationRules ";
+import { ACCOUNT_SETTINGS_FIELDS } from "@/data/formData";
 
 const AccountSettingsPage = () => {
   const [profileImage, setProfileImage] = useState(assets.Instructor_4);
@@ -75,46 +76,15 @@ const AccountSettingsPage = () => {
               <div className="col-span-12 xl:col-span-8">
                 <form className="space-y-6" onSubmit={handleSubmit(onSubmit)}>
                   <div className="grid grid-cols-12 gap-5">
-                    {/* First Name */}
-                    <FormInput
-                      label="First Name"
-                      name="firstName"
-                      placeholder="First name..."
-                      register={register}
-                      errors={errors}
-                      validation={validationRules.firstName}
-                      className="col-span-12 lg:col-span-6"
-                    />
-                    {/* Last Name */}
-                    <FormInput
-                      label="Last Name"
-                      name="lastName"
-                      placeholder="Last name..."
-                      register={register}
-                      errors={errors}
-                      validation={validationRules.lastName}
-                      className="col-span-12 lg:col-span-6"
-                    />
-                    {/* username */}
-                    <FormInput
-                      label="Username"
-                      name="username"
-                      placeholder="Username..."
-                      register={register}
-                      errors={errors}
-                      validation={validationRules.userName}
-                      className="col-span-12"
-                    />
-                    {/* Email */}
-                    <FormInput
-                      label="Email"
-                      name="email"
-                      placeholder="Email address"
-                      register={register}
-                      errors={errors}
-                      validation={validationRules.email}
-                      className="col-span-12"
-                    />
+                    {ACCOUNT_SETTINGS_FIELDS.map((field) => (
+                      <FormInput
+                        key={field.name}
+                        {...field}
+                        register={register}
+                        errors={errors}
+                      />
+                    ))}
+
                     {/* Tittle */}
                     <div className="relative col-span-12">
                       <label
@@ -164,3 +134,4 @@ const AccountSettingsPage = () => {
 };
 
 export default AccountSettingsPage;
+
