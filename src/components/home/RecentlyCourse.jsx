@@ -1,8 +1,8 @@
-import Link from "next/link";
 import ROUTES from "@/constants/routes";
 import { recentlyAddedCourses } from "@/data/home";
 import CourseCard from "../courses/CourseCard";
 import { ArrowRightIcon } from "@/components/svg/Icons";
+import Button from "../common/Button";
 
 export default function RecentlyCourse() {
   return (
@@ -25,13 +25,9 @@ export default function RecentlyCourse() {
         </ul>
 
         <div className="flex justify-center">
-          <Link
-            href={ROUTES.COURSES}
-            className="flex items-center gap-2 px-6 py-3.5 bg-[#FFEEE8] border-2 border-[#FFEEE8] text-[#FF6636] text-base font-semibold capitalize duration-500 ease-linear hover:bg-[#FF6636] hover:text-white hover:border-[#FF6636]"
-          >
-            Browse all Course
-            <ArrowRightIcon />
-          </Link>
+          <Button href={ROUTES.COURSES} icon={ArrowRightIcon}>
+            Browse All Courses
+          </Button>
         </div>
       </div>
     </section>

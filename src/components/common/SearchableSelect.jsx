@@ -28,6 +28,9 @@ const SearchableSelect = ({
   error,
   register,
   requiredRule,
+  className = "",
+  textClassName = "text-gray-500",
+  iconClassName = "text-gray-500",
 }) => {
   const [open, setOpen] = useState(false);
 
@@ -53,14 +56,14 @@ const SearchableSelect = ({
           <Button
             variant="outline"
             type="button"
-            className="w-full h-11 text-base px-4 text-gray-500 border border-[#E9EAF0] placeholder:text-sm! mt-1.5 outline-[#FF6636] justify-between text-left rounded-none"
+            className={`w-full h-11 text-base px-4 border border-[#E9EAF0] placeholder:text-sm! mt-1.5 outline-[#FF6636] justify-between text-left rounded-none bg-transparent hover:bg-transparent active:bg-transparent aria-expanded:bg-transparent ${className}`}
             role="combobox"
           >
-            <span className="text-sm text-gray-500 font-normal truncate">
+            <span className={`text-sm font-normal truncate ${textClassName}`}>
               {value || placeholder}
             </span>
             <span
-              className={`transition-transform duration-300 ${
+              className={`transition-transform duration-300 ${iconClassName} ${
                 open ? "rotate-180" : "rotate-0"
               }`}
             >
@@ -72,7 +75,7 @@ const SearchableSelect = ({
         <PopoverContent className="w-(--radix-popover-trigger-width) p-0">
           <Command className="max-h-55">
             <CommandInput placeholder={searchPlaceholder} />
-            <div className="max-h-40 overflow-y-auto">
+            <div className="max-h-55 overflow-y-auto">
               <CommandList className="max-h-none overflow-visible">
                 <CommandEmpty>{emptyMessage}</CommandEmpty>
                 <CommandGroup>

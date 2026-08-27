@@ -1,8 +1,10 @@
+"use client";
+import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import ROUTES from "@/constants/routes";
 import { footerData } from "@/data/home";
-import { CaretDownIcon } from "@/components/svg/Icons";
+import SearchableSelect from "../common/SearchableSelect";
 
 const linkClass =
   "relative text-gray-500 text-sm capitalize duration-400 ease-linear hover:text-white before:content-[''] before:absolute before:left-0 before:-bottom-1.5 before:h-0.5 before:w-[0%] before:bg-[#FF6636] before:duration-500 hover:before:w-full";
@@ -27,6 +29,9 @@ function NavColumn({ title, links, className }) {
 }
 
 export default function Footer() {
+  const [languageOption, setLanguageOption] = useState("English");
+  // language option
+  const languageOptions = ["English", "Spanish", "French", "German"];
   const {
     footerBrandCol,
     topCategoriesCol,
@@ -122,13 +127,13 @@ export default function Footer() {
             </Link>{" "}
             All rights reserved
           </p>
-          <button
-            type="button"
-            className="w-50 h-12 px-6 border border-gray-800 text-white flex items-center justify-between"
-          >
-            <span className="text-gray-500 text-base">English</span>
-            <CaretDownIcon />
-          </button>
+          <SearchableSelect
+            options={languageOptions}
+            value={languageOption}
+            onChange={setLanguageOption}
+            emptyMessage="No language found"
+            className="w-50 h-12 mt-0 border border-gray-800 text-white bg-transparent"
+          />
         </div>
       </div>
     </footer>

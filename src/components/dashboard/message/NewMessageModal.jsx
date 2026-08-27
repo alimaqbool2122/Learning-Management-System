@@ -1,10 +1,10 @@
 "use client";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { Dialog, DialogClose, DialogContent } from "@/components/ui/dialog";
 import { motion } from "framer-motion";
 import { useForm } from "react-hook-form";
 import { CrossIcon, PaperPlaneRightIcon } from "@/components/svg/Icons";
-import DropDownSelector from "@/components/common/DropDownSelector";
+import SearchableSelect from "@/components/common/SearchableSelect";
 
 const NewMessageModal = ({ openMessageModal, setOpenMessageModal }) => {
   const [selectedTeacher, setSelectedTeacher] = useState("Select Teacher...");
@@ -15,14 +15,6 @@ const NewMessageModal = ({ openMessageModal, setOpenMessageModal }) => {
     setValue,
     formState: { errors },
   } = useForm();
-
-  useEffect(() => {
-    register("teacher", {
-      validate: (val) =>
-        (val && val !== "Select Teacher...") ||
-        "please select at least one teacher",
-    });
-  }, [register]);
 
   const onSubmit = (data) => {
     console.log("Review Data:", { ...data, teacher: selectedTeacher });
@@ -66,14 +58,23 @@ const NewMessageModal = ({ openMessageModal, setOpenMessageModal }) => {
                 >
                   Teacher:
                 </label>
-                <DropDownSelector
+                <SearchableSelect
                   options={teacherOptions}
-                  selectedOption={selectedTeacher}
+                  value={selectedTeacher}
                   onChange={(option) => {
                     setSelectedTeacher(option);
                     setValue("teacher", option, { shouldValidate: true });
                   }}
+                  emptyMessage="No teacher found"
+                  className="h-12 mt-0"
+                  textClassName="text-base! text-gray-500"
+                  iconClassName="text-gray-900"
+                  error={errors.teacher ? true : false}
+                  register={register("teacher", {
+                    required: "Please select a teacher",
+                  })}
                 />
+
                 {errors.teacher && (
                   <p className="text-red-500 text-sm mt-1">
                     {errors.teacher.message}

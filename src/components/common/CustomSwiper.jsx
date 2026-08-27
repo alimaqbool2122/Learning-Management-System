@@ -1,7 +1,7 @@
 "use client";
 import { useRef } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Navigation, Pagination } from "swiper/modules";
+import { Navigation, Pagination, Autoplay } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
@@ -22,6 +22,7 @@ export default function CustomSwiper({
   speed = 900,
   loop = true,
   pagination = true,
+  autoplay = false,
   className = "",
   prevBtnRef,
   nextBtnRef,
@@ -38,12 +39,19 @@ export default function CustomSwiper({
 
   return (
     <Swiper
-      modules={[Navigation, Pagination]}
+      modules={[Navigation, Pagination, Autoplay]}
       spaceBetween={spaceBetween}
       slidesPerView={slidesPerView}
       navigation={false}
       pagination={pagination ? { clickable: true } : false}
       speed={speed}
+      autoplay={
+        autoplay
+          ? typeof autoplay === "object"
+            ? autoplay
+            : { delay: 1500, disableOnInteraction: false }
+          : false
+      }
       className={className}
       loop={loop}
       onSwiper={(swiper) => (swiperRef.current = swiper)}
@@ -51,7 +59,7 @@ export default function CustomSwiper({
       {...swiperOptions}
     >
       {items.map((item, index) => (
-        <SwiperSlide key={item.id ?? index}>
+        <SwiperSlide key={item.id ?? index} className="h-auto!">
           {renderItem(item, index)}
         </SwiperSlide>
       ))}

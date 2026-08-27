@@ -5,8 +5,8 @@ import { useRouter } from "next/navigation";
 import ROUTES from "@/constants/routes";
 import Image from "next/image";
 import CustomPagination from "@/components/common/CustomPagination";
-import DropDownSelector from "@/components/common/DropDownSelector";
 import { MagnifyingGlassIcon } from "@/components/svg/Icons";
+import SearchableSelect from "@/components/common/SearchableSelect";
 
 const page = () => {
   const [selectedOption, setSelectedOption] = useState("Trending");
@@ -50,8 +50,8 @@ const page = () => {
             Courses <span className="font-normal">(957)</span>
           </h2>
           {/* filter's */}
-          <ul className="flex flex-wrap items-center gap-6">
-            <li className="w-full lg:w-132 space-y-2">
+          <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-[2.2fr_1fr_1fr_1fr]">
+            <li className="space-y-2">
               <form className="space-y-2">
                 <p className="text-xs text-gray-600">Search:</p>
                 <div className="relative">
@@ -66,28 +66,34 @@ const page = () => {
                 </div>
               </form>
             </li>
-            <li className="w-full sm:w-60 space-y-2">
+            <li className="space-y-2">
               <p className="text-xs text-gray-600">Sort by:</p>
-              <DropDownSelector
+              <SearchableSelect
                 options={sortOptions}
-                selectedOption={selectedOption}
-                onChange={(option) => setSelectedOption(option)}
+                value={selectedOption}
+                onChange={setSelectedOption}
+                className="h-12 mt-0"
+                emptyMessage="No category found"
               />
             </li>
-            <li className="w-full sm:w-60 space-y-2">
+            <li className="space-y-2">
               <p className="text-xs text-gray-600">Status:</p>
-              <DropDownSelector
+              <SearchableSelect
                 options={statusOptions}
-                selectedOption={statusOption}
-                onChange={(option) => setStatusOption(option)}
+                value={statusOption}
+                onChange={setStatusOption}
+                className="h-12 mt-0"
+                emptyMessage="No course found"
               />
             </li>
-            <li className="w-full sm:w-60 space-y-2">
+            <li className="space-y-2">
               <p className="text-xs text-gray-600">Teacher:</p>
-              <DropDownSelector
+              <SearchableSelect
                 options={teacherOptions}
-                selectedOption={teacherOption}
-                onChange={(option) => setTeacherOption(option)}
+                value={teacherOption}
+                onChange={setTeacherOption}
+                className="h-12 mt-0"
+                emptyMessage="No teacher found"
               />
             </li>
           </ul>

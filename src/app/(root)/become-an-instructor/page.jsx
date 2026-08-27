@@ -1,5 +1,5 @@
 "use client";
-import { useState, useEffect, Suspense } from "react";
+import { useState, useEffect, Suspense, useRef } from "react";
 import { useSearchParams } from "next/navigation";
 import ROUTES from "@/constants/routes";
 import SectionTitle from "@/components/common/SectionTitle";
@@ -13,6 +13,7 @@ import {
   instructorRules,
   instructorTeam,
   success,
+  testimonial,
 } from "@/data/become-instructor";
 import { aboutWhyChooseUs } from "@/data/about";
 import {
@@ -22,8 +23,11 @@ import {
   QuotesIcon,
 } from "@/components/svg/Icons";
 import TeacherSignUpModal from "@/components/instructor/TeacherSignUpModal";
+import CustomSwiper from "@/components/common/CustomSwiper";
 
 const BecomeInstructorContent = () => {
+  const prevBtnRef = useRef(null);
+  const nextBtnRef = useRef(null);
   const searchParams = useSearchParams();
   const [openTeacherModal, setOpenTeacherModal] = useState(false);
 
@@ -256,17 +260,38 @@ const BecomeInstructorContent = () => {
                 {success.description}
               </p>
             </div>
-            <div className="bg-[#FFEEE8] p-8 space-y-5">
-              <span className="text-[#FF6636]">
-                <QuotesIcon />
-              </span>
-              <p className="text-base text-gray-900">{success.successdes}</p>
-            </div>
+            {/* testimonial */}
+            <CustomSwiper
+              items={testimonial}
+              className="popular-tools"
+              prevBtnRef={prevBtnRef}
+              nextBtnRef={nextBtnRef}
+              slidesPerView={1}
+              autoplay={true}
+              breakpoints={{
+                576: { slidesPerView: 1, spaceBetween: 20 },
+                768: { slidesPerView: 1, spaceBetween: 24 },
+              }}
+              renderItem={(slide) => (
+                <div className="bg-[#FFEEE8] p-5 xl:p-8 space-y-5">
+                  <span className="text-[#FF6636]">
+                    <QuotesIcon />
+                  </span>
+                  <p className="text-base text-gray-900">{slide.title}</p>
+                </div>
+              )}
+            />
             <div className="flex items-center gap-3">
-              <button className="size-12 grid place-items-center bg-[#F5F7FA] text-gray-900 duration-300 ease-linear hover:bg-[#FF6636] hover:text-white hover:shadow-[0px_6px_20px_0px_rgba(204,82,43,0.5)]">
+              <button
+                onClick={() => prevBtnRef.current?.()}
+                className="size-12 grid place-items-center bg-[#F5F7FA] text-gray-900 duration-300 ease-linear hover:bg-[#FF6636] hover:text-white hover:shadow-[0px_6px_20px_0px_rgba(204,82,43,0.5)]"
+              >
                 <ArrowLeftIcon />
               </button>
-              <button className="size-12 grid place-items-center bg-[#F5F7FA] text-gray-900 duration-300 ease-linear hover:bg-[#FF6636] hover:text-white hover:shadow-[0px_6px_20px_0px_rgba(204,82,43,0.5)]">
+              <button
+                onClick={() => nextBtnRef.current?.()}
+                className="size-12 grid place-items-center bg-[#F5F7FA] text-gray-900 duration-300 ease-linear hover:bg-[#FF6636] hover:text-white hover:shadow-[0px_6px_20px_0px_rgba(204,82,43,0.5)]"
+              >
                 <ArrowRightIcon />
               </button>
             </div>

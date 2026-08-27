@@ -1,28 +1,20 @@
 "use client";
 import { useState } from "react";
 import { topInstructor } from "@/data/home";
-import { useRouter } from "next/navigation";
 import ROUTES from "@/constants/routes";
 import Image from "next/image";
 import CustomPagination from "@/components/common/CustomPagination";
-import DropDownSelector from "@/components/common/DropDownSelector";
 import {
   MagnifyingGlassIcon,
   StarIcon,
   UserIcon,
 } from "@/components/svg/Icons";
 import Link from "next/link";
+import SearchableSelect from "@/components/common/SearchableSelect";
 
 const page = () => {
   const [statusOption, setStatusOption] = useState("All Courses");
   const [teacherOption, setTeacherOption] = useState("All Teachers");
-  const router = useRouter();
-  const handleClick = (id) => {
-    router.push(ROUTES.COURSE_DETAIL(id));
-  };
-  const handleWatch = (id) => {
-    router.push(ROUTES.WATCH_COURSE(id));
-  };
 
   // status option
   const statusOptions = [
@@ -64,20 +56,22 @@ const page = () => {
             </li>
             <li className="col-span-12 sm:col-span-6 lg:col-span-3 xl:col-span-4 space-y-2">
               <p className="text-xs text-gray-600">Courses:</p>
-              <DropDownSelector
+              <SearchableSelect
                 options={statusOptions}
-                selectedOption={statusOption}
-                onChange={(option) => setStatusOption(option)}
-                minWidth="w-full 2xl:min-w-106"
+                value={statusOption}
+                onChange={setStatusOption}
+                emptyMessage="No course found"
+                className="h-12 mt-0"
               />
             </li>
             <li className="col-span-12 sm:col-span-6 lg:col-span-3 xl:col-span-2 space-y-2">
               <p className="text-xs text-gray-600">Teacher:</p>
-              <DropDownSelector
+              <SearchableSelect
                 options={teacherOptions}
-                selectedOption={teacherOption}
-                onChange={(option) => setTeacherOption(option)}
-                minWidth="w-full 2xl:min-w-20"
+                value={teacherOption}
+                onChange={setTeacherOption}
+                emptyMessage="No teacher found"
+                className="h-12 mt-0"
               />
             </li>
           </ul>

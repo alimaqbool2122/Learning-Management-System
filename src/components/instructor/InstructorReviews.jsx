@@ -4,7 +4,7 @@ import { SpinnerIcon, StarIcon } from "../svg/Icons";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { reviews } from "@/data/course-details";
-import DropDownSelector from "../common/DropDownSelector";
+import SearchableSelect from "../common/SearchableSelect";
 
 const InstructorReviews = () => {
   const [visibleReviews, setVisibleReviews] = useState(6);
@@ -29,11 +29,14 @@ const InstructorReviews = () => {
           <h2 className="text-xl md:text-2xl font-semibold capitalize mb-3 sm:mb-0">
             Students Feedback
           </h2>
-          <DropDownSelector
+          <SearchableSelect
             options={reviewsOptions}
-            selectedOption={selectedOption}
+            value={selectedOption}
             onChange={(option) => setSelectedOption(option)}
-            minWidth="min-w-50"
+            emptyMessage="No rating found"
+            className="w-50 h-12 mt-0"
+            textClassName="text-base! text-gray-700"
+            iconClassName="text-gray-700"
           />
         </div>
         <ul className="space-y-5">

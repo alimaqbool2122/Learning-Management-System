@@ -1,3 +1,5 @@
+"use client";
+import CustomSwiper from "@/components/common/CustomSwiper";
 import SectionTitle from "@/components/common/SectionTitle";
 import TrustedCompanies from "@/components/home/TrustedCompanies";
 import { ArrowRightIcon } from "@/components/svg/Icons";
@@ -132,44 +134,50 @@ const Page = () => {
       </div>
       {/* Testimonial */}
       <div className="container py-10 xl:py-20">
-        <ul className="grid grid-cols-12 gap-6">
-          {aboutTestimonial.map((item) => (
-            <li
-              key={item.id}
-              className="col-span-12 md:col-span-6 lg:col-span-4 grid grid-rows-[auto_1fr_auto] space-y-8"
-            >
-              <div className="relative bg-[#F5F7FA] space-y-2 grid grid-rows-subgrid row-span-3 p-6 after:absolute after:top-full after:left-1/2 after:-translate-x-1/2 after:border-16 after:border-transparent after:border-t-[#F5F7FA]">
+        <CustomSwiper
+          items={aboutTestimonial}
+          className="testimonial-swiper"
+          slidesPerView={1}
+          autoplay={true}
+          breakpoints={{
+            576: { slidesPerView: 1, spaceBetween: 20 },
+            768: { slidesPerView: 2, spaceBetween: 24 },
+            1280: { slidesPerView: 3, spaceBetween: 24 },
+          }}
+          renderItem={(slide) => (
+            <div className="flex flex-col justify-between h-full gap-8">
+              <div className="relative bg-[#F5F7FA] p-6 flex flex-col flex-1 after:absolute after:top-full after:left-1/2 after:-translate-x-1/2 after:border-16 after:border-transparent after:border-t-[#F5F7FA]">
                 <Image
                   src={assets.double_quotes}
                   alt="double_quotes"
                   width={48}
                   height={48}
                 />
-                <p className="text-base text-gray-900 text-center line-clamp-4">
-                  {item.quote}
+                <p className="text-base text-gray-900 text-center line-clamp-8 mt-1.5">
+                  {slide.quote}
                 </p>
                 <Image
                   src={assets.double_quotes_r}
                   alt="double_quotes_r"
                   width={48}
                   height={48}
-                  className="ml-auto"
+                  className="ml-auto mt-auto pt-3"
                 />
               </div>
-              <div className="space-y-0.5 text-center">
+              <div className="space-y-0.5 text-center shrink-0">
                 <h3 className="text-base font-medium text-gray-900">
-                  {item.name}
+                  {slide.name}
                 </h3>
                 <span className="text-sm text-gray-600">
-                  {item.advisor}{" "}
+                  {slide.advisor}{" "}
                   <span className="text-sm text-[#564FFD] font-medium">
-                    {item.company}
+                    {slide.company}
                   </span>
                 </span>
               </div>
-            </li>
-          ))}
-        </ul>
+            </div>
+          )}
+        />
       </div>
     </div>
   );

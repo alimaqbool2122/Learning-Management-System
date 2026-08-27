@@ -1,7 +1,7 @@
 "use client";
 import { FadersIcon, MagnifyingGlassIcon } from "../svg/Icons";
 import { SORT_OPTIONS, SEARCH_SUGGESTIONS } from "@/lib/courses";
-import DropDownSelector from "@/components/common/DropDownSelector";
+import SearchableSelect from "../common/SearchableSelect";
 
 const SearchFilter = ({
   searchQuery,
@@ -59,11 +59,14 @@ const SearchFilter = ({
 
       <div className="flex items-center justify-center gap-6">
         <p className="text-sm text-gray-700 shrink-0">Sort by:</p>
-        <DropDownSelector
+        <SearchableSelect
           options={SORT_OPTIONS}
-          selectedOption={sortBy}
+          value={sortBy}
           onChange={setSortBy}
-          minWidth="min-w-50"
+          emptyMessage="No option found"
+          className="w-50 h-12 mt-0"
+          textClassName="text-base! text-gray-700"
+          iconClassName="text-gray-700"
         />
       </div>
     </div>

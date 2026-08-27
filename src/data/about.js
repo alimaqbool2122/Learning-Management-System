@@ -72,4 +72,31 @@ export const aboutTestimonial = [
     advisor: "Chief Executive Officer of",
     company: "Netflix",
   },
+  {
+    id: 4,
+    icon: assets.double_quotes,
+    quote:
+      "Eduguard fit us like a glove. Their team curates fresh, up-to-date courses from their marketplace and makes them available to customers.",
+    name: "Sundar Pichai",
+    advisor: "Chief Chairman of",
+    company: "Google",
+  },
+  {
+    id: 5,
+    icon: assets.double_quotes,
+    quote:
+      "Edugaurd responds to the needs of the business in an agile and global manner. It’s truly the best solution for our employees and their careers.",
+    name: "Satya Nadella",
+    advisor: "CEO of",
+    company: "Microsoft",
+  },
+  {
+    id: 6,
+    icon: assets.double_quotes,
+    quote:
+      "In total, it was a big success, I would get emails about what a fantastic resource it was",
+    name: "Ted Sarandos",
+    advisor: "Chief Executive Officer of",
+    company: "Netflix",
+  },
 ];
