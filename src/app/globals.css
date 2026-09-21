@@ -190,3 +190,31 @@ button {
     @apply font-sans;
   }
 }
+@keyframes course-card-shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.course-card-bone {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background-color: var(--muted);
+}
+
+.course-card-bone::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgb(255 255 255 / 0.75),
+    transparent
+  );
+  animation: course-card-shimmer 1.4s ease-in-out infinite;
+}

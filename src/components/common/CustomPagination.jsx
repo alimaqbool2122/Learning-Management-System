@@ -1,42 +1,60 @@
+"use client";
 import { useState } from "react";
 import { ArrowLeftIcon, ArrowRightIcon } from "../svg/Icons";
 
 const btnClass =
   "size-13 rounded-full grid place-items-center duration-300 ease-linear";
 
-const CustomPagination = () => {
-  const [currentPage, setCurrentPage] = useState(1);
+const CustomPagination = ({
+  currentPage: currentPageProp,
+  totalPages: totalPagesProp,
+  onPageChange,
+}) => {
+  const [internalPage, setInternalPage] = useState(1);
+  const isControlled = typeof onPageChange === "function";
+  const currentPage = isControlled ? currentPageProp : internalPage;
+  const totalPages = isControlled ? totalPagesProp : 5;
+  const changePage = isControlled ? onPageChange : setInternalPage;
+
+  if (!totalPages || totalPages < 2) return null;
+
+  const pages = Array.from({ length: totalPages }, (_, i) => i + 1);
 
   return (
-    <div className="flex items-center justify-center gap-4">
+    <nav className="flex items-center justify-center gap-4" aria-label="Pagination">
       <button
-        onClick={() => setCurrentPage((p) => Math.max(p - 1, 1))}
-        className={`${btnClass} text-gray-900 hover:bg-[#FFEEE8] hover:text-[#FF6636]`}
+        type="button"
+        onClick={() => changePage(Math.max(currentPage - 1, 1))}
+        disabled={currentPage === 1}
+        className={`${btnClass} text-gray-900 bg-white hover:bg-[#FFEEE8] hover:text-[#FF6636] disabled:pointer-events-none disabled:opacity-50`}
       >
         <ArrowLeftIcon />
       </button>
       <div className="flex items-center">
-        {[1, 2, 3, 4, 5].map((page) => (
+        {pages.map((page) => (
           <button
+            type="button"
             key={page}
-            onClick={() => setCurrentPage(page)}
+            onClick={() => changePage(page)}
             className={`${btnClass} ${
               currentPage === page
                 ? "bg-[#FF6636] text-white"
-                : "text-gray-900 hover:bg-[#FFEEE8] hover:text-[#FF6636]"
+                : "text-gray-900 hover:bg-white hover:text-[#FF6636]"
             }`}
           >
-            {`0${page}`}
+            {String(page).padStart(2, "0")}
           </button>
         ))}
       </div>
       <button
-        onClick={() => setCurrentPage((p) => Math.min(p + 1, 5))}
-        className={`${btnClass} text-gray-900 hover:bg-[#FFEEE8] hover:text-[#FF6636]`}
+        type="button"
+        onClick={() => changePage(Math.min(currentPage + 1, totalPages))}
+        disabled={currentPage === totalPages}
+        className={`${btnClass} text-gray-900 bg-white hover:bg-[#FFEEE8] hover:text-[#FF6636] disabled:pointer-events-none disabled:opacity-50`}
       >
         <ArrowRightIcon />
       </button>
-    </div>
+    </nav>
   );
 };
 

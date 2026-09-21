@@ -6,15 +6,15 @@ import { StarIcon, UserIcon } from "@/components/svg/Icons";
 const InstructorCard = ({ instructor }) => {
   return (
     <li className="bg-white border border-gray-100 duration-500 ease-linear hover:shadow-[0_12px_48px_0px_rgba(29,32,38,0.12)]">
-      <Link href={ROUTES.INSTRUCTOR_PROFILE(instructor.slug)} className="block">
-        <span className="relative aspect-244/244 block overflow-hidden">
+      <Link href={ROUTES.INSTRUCTOR_PROFILE(instructor.slug)}>
+        <div className="block overflow-hidden relative aspect-244/244">
           <Image
             src={instructor.image}
             alt={instructor.name}
-            fill
+            fill            
             className="object-contain"
           />
-        </span>
+        </div>
       </Link>
       <div className="p-3 text-center">
         <Link href={ROUTES.INSTRUCTOR_PROFILE(instructor.slug)}>
@@ -22,11 +22,11 @@ const InstructorCard = ({ instructor }) => {
             {instructor.name}
           </h3>
         </Link>
-        <p className="text-gray-500 text-sm capitalize">
+        <p className="text-sm text-gray-500 capitalize">
           {instructor.instructor}
         </p>
         <div className="border-t border-[#E9EAF0] mt-3 pt-3 -mx-3" />
-        <div className="flex items-center justify-between">
+        <div className="flex justify-between items-center">
           <div className="flex items-center gap-1 text-[#FD8E1F]">
             <StarIcon width={20} height={20} />
             <span className="text-sm text-[#4E5566] font-medium">

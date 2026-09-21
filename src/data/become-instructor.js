@@ -170,6 +170,12 @@ export const testimonial = [
   },
 ];
 
+// start teaching
+export const startTeaching = {
+  title: "Start teaching with us and inspire others",
+  description:
+    "Become an instructor & start teaching with 26k certified instructors. Create a success story with 67.1k Students — Grow yourself with 71 countries.",
+};
 // country names
 export const countries = [
   "Afghanistan",

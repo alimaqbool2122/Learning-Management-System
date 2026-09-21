@@ -81,7 +81,7 @@ const page = () => {
           {topInstructor.map((instructor) => (
             <li
               key={instructor.id}
-              className="col-span-12 sm:col-span-6 lg:col-span-4 xl:col-span-3 bg-white border border-gray-100 duration-500 ease-linear hover:shadow-[0_12px_48px_0px_rgba(29,32,38,0.12)]"
+              className="col-span-12 sm:col-span-6 lg:col-span-4 xl:col-span-3 bg-white border border-[#E9EAF0] duration-500 ease-linear hover:shadow-[0_12px_48px_0px_rgba(29,32,38,0.12)]"
             >
               <Link
                 href={ROUTES.INSTRUCTOR_PROFILE(instructor.slug)}

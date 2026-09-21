@@ -14,15 +14,15 @@ const CourseCard = ({ course, i, className = "" }) => {
             src={course.image}
             alt={course.title}
             fill
-            className="object-contain duration-400 ease-linear hover:scale-115"
+            className="object-contain ease-linear duration-400 hover:scale-115"
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
             priority={i < 4}
           />
         </span>
       </Link>
-      <div className="flex items-center justify-between mt-4">
+      <div className="flex justify-between items-center mt-4">
         <span
-          className={`text-sm font-medium px-1.5 py-1 uppercase ${i & 1 ? "bg-[#EBEBFF] text-[#342F98]" : "bg-[#FFEEE8] text-[#993D20]"}`}
+          className={`text-[10px] font-medium px-1.5 py-1 uppercase ${i & 1 ? "bg-[#EBEBFF] text-[#342F98]" : "bg-[#FFEEE8] text-[#993D20]"}`}
         >
           {course.category}
         </span>
@@ -36,7 +36,7 @@ const CourseCard = ({ course, i, className = "" }) => {
         </h3>
       </Link>
       <div className="border-t border-[#E9EAF0] mt-3.5 pt-3.5 -mx-4" />
-      <div className="flex items-center justify-between mb-4">
+      <div className="flex justify-between items-center mb-4">
         <div className="flex items-center gap-1 text-[#FD8E1F]">
           <StarIcon />
           <span className="text-sm text-[#4E5566] font-medium">

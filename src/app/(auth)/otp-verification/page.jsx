@@ -81,12 +81,17 @@ const OtpVerificationContent = () => {
           <h1 className="text-gray-900 text-xl font-semibold">
             Verify Your Email Address
           </h1>
-          <p className="text-sm text-gray-600">
-            Enter your 6 digit OTP which send to{" "}
-            <span className="text-[#564FFD] font-medium">
+          <div className="space-y-1">
+            <p className="text-sm text-gray-600">
+              Enter your 6 digit OTP which send to your email
+            </p>
+            <p className="text-sm text-[#564FFD] font-medium">
               alimaqbool2122@gmail.com
-            </span>
-          </p>
+            </p>
+            <p className="text-sm text-gray-600">
+              code will expire in <b>60 seconds</b>
+            </p>
+          </div>
         </div>
         <form
           className="grid grid-cols-12 gap-4.5"
@@ -137,7 +142,7 @@ const OtpVerificationContent = () => {
             type="submit"
             className="col-span-12 flex items-center justify-center gap-3 w-full mt-1.5 px-6 py-3 border-2 border-[#FF6636] bg-[#FF6636] rounded-[3px] text-white text-base font-semibold duration-400 ease-linear hover:bg-transparent hover:text-[#FF6636] uppercase"
           >
-            Verify me
+            Verify Email address
             <ArrowRightIcon />
           </button>
         </form>

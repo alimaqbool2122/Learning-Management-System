@@ -89,6 +89,7 @@ import Google from "../../public/images/svg/Google.svg";
 import facebook from "../../public/images/svg/facebook.svg";
 import bg_img from "../../public/images/logo/bg-img.webp";
 import loader from "../../public/images/logo/loader.gif";
+import no_found from "../../public/images/svg/no-found.svg";
 
 export const assets = {
   loader,
@@ -181,4 +182,5 @@ export const assets = {
   Course_12,
   Course_13,
   Become_Instructor,
+  no_found,
 };

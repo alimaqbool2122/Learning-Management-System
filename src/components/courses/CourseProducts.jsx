@@ -1,16 +1,32 @@
+"use client";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import ROUTES from "@/constants/routes";
 import { StarIcon, UserIcon } from "../svg/Icons";
 import CustomPagination from "../common/CustomPagination";
+import { assets } from "@/constants/assets";
+
+const PAGE_SIZE = 9;
 
 const CourseProducts = ({ courses = [] }) => {
+  const [page, setPage] = useState(1);
+
+  useEffect(() => {
+    setPage(1);
+  }, [courses]);
+
+  const totalPages = Math.max(1, Math.ceil(courses.length / PAGE_SIZE));
+  const current = Math.min(page, totalPages);
+  const items = useMemo(
+    () => courses.slice((current - 1) * PAGE_SIZE, current * PAGE_SIZE),
+    [courses, current],
+  );
+
   if (!courses.length) {
     return (
-      <div className="text-center py-20">
-        <p className="text-lg text-gray-900 font-medium capitalize">
-          No courses found
-        </p>
+      <div className="grid place-items-center py-10">
+        <Image src={assets.no_found} alt="no-found" width={152} height={97} />
       </div>
     );
   }
@@ -18,7 +34,7 @@ const CourseProducts = ({ courses = [] }) => {
   return (
     <>
       <ul className="grid grid-cols-12 gap-6">
-        {courses.map((course, i) => (
+        {items.map((course, i) => (
           <li
             key={course.id}
             className="group col-span-12 sm:col-span-6 lg:col-span-4 grid grid-rows-subgrid row-span-5 gap-0 px-4 bg-white border border-[#E9EAF0] duration-500 ease-linear hover:shadow-[0_2px_6px_0_rgba(29,32,38,0.09)] overflow-hidden"
@@ -30,14 +46,14 @@ const CourseProducts = ({ courses = [] }) => {
                   alt={course.title}
                   fill
                   priority={i < 3}
-                  className="object-contain duration-400 ease-linear hover:scale-115"
+                  className="object-contain ease-linear duration-400 hover:scale-115"
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                 />
               </span>
             </Link>
-            <div className="flex items-center justify-between mt-4">
+            <div className="flex justify-between items-center mt-4">
               <span
-                className={`text-sm font-medium px-1.5 py-1 uppercase ${i & 1 ? "bg-[#EBEBFF] text-[#342F98]" : "bg-[#FFEEE8] text-[#993D20]"}`}
+                className={`text-[10px] font-medium px-1.5 py-1 uppercase ${i & 1 ? "bg-[#EBEBFF] text-[#342F98]" : "bg-[#FFEEE8] text-[#993D20]"}`}
               >
                 {course.category}
               </span>
@@ -54,7 +70,7 @@ const CourseProducts = ({ courses = [] }) => {
 
             <div className="border-t border-[#E9EAF0] mt-3.5 pt-3.5 -mx-4" />
 
-            <div className="flex items-center justify-between mb-4">
+            <div className="flex justify-between items-center mb-4">
               <div className="flex items-center gap-1 text-[#FD8E1F]">
                 <StarIcon />
                 <span className="text-sm text-[#4E5566] font-medium mt-0.75">
@@ -72,10 +88,15 @@ const CourseProducts = ({ courses = [] }) => {
           </li>
         ))}
       </ul>
-      {/* custom pagination */}
-      <div className="pt-5 lg:pt-10">
-        <CustomPagination />
-      </div>
+      {totalPages > 1 && (
+        <div className="pt-5 lg:pt-10">
+          <CustomPagination
+            currentPage={current}
+            totalPages={totalPages}
+            onPageChange={setPage}
+          />
+        </div>
+      )}
     </>
   );
 };

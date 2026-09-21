@@ -1,16 +1,27 @@
 import ROUTES from "@/constants/routes";
-import React from "react";
 import { ArrowRightIcon } from "../svg/Icons";
-import { recentlyAddedCourses } from "@/data/home";
+import { courses } from "@/data/courses";
 import CourseCard from "../courses/CourseCard";
 import Button from "../common/Button";
+import Image from "next/image";
+import { assets } from "@/constants/assets";
 
-const RelatedCourse = () => {
+const RelatedCourse = ({ courseId }) => {
+  const current = courses.find((c) => String(c.id) === String(courseId));
+  const relatedCourses = current
+    ? courses
+        .filter(
+          (c) =>
+            c.category === current.category && String(c.id) !== String(courseId),
+        )
+        .slice(0, 4)
+    : [];
+
   return (
     <div className="border-t border-[#E9EAF0] py-12 xl:py-20">
       <div className="container space-y-10">
         {/* top header */}
-        <div className="flex items-center justify-between">
+        <div className="flex justify-between items-center">
           <h1 className="text-gray-900 font-semibold text-[22px] sm:text-2xl md:text-4xl xl:text-[40px] capitalize">
             Related Courses
           </h1>
@@ -18,16 +29,20 @@ const RelatedCourse = () => {
             View All
           </Button>
         </div>
-        {/* Recently Course */}
         <ul className="grid grid-cols-12 gap-6">
-          {recentlyAddedCourses.length > 0 ? (
-            recentlyAddedCourses.map((course, i) => (
-              <CourseCard key={course.id} course={course} i={i} />
+          {relatedCourses.length > 0 ? (
+            relatedCourses.map((course, i) => (
+              <CourseCard key={course.id} course={course} i={i + 4} />
             ))
           ) : (
-            <p className="text-center col-span-12 text-gray-900 font-semibold text-xl capitalize">
-              No courses found.
-            </p>
+            <li className="grid col-span-12 place-items-center py-10">
+              <Image
+                src={assets.no_found}
+                alt="no-found"
+                width={152}
+                height={97}
+              />
+            </li>
           )}
         </ul>
       </div>
